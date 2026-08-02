@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this research, please cite the repository and the specific case commit."
+title: "ROS2X Research"
+authors:
+  - name: "Gh0stlyKn1ght"
+abstract: "Published, sanitized CVE-reproduction evidence from a personal ROS 2 and robotics-security research project."
+repository-code: "https://github.com/Gh0stlyKn1ght/ROS2XRESEARCH"
