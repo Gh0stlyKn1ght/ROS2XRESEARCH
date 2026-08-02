@@ -1,0 +1,6 @@
+# Every file in this repository is evidence or code verified by SHA-256
+# manifests (see cases/*/hashes.sha256). Git's default line-ending
+# conversion on checkout (CRLF on Windows) silently mutates text files
+# and breaks byte-exact hash verification. Disable it repository-wide so
+# a clone behaves identically on every platform.
+* -text
