@@ -2,6 +2,22 @@ cff-version: 1.2.0
 message: "If you use this research, please cite the repository and the specific case commit."
 title: "ROS2X Research"
 authors:
-  - name: "Gh0stlyKn1ght"
-abstract: "Published, sanitized CVE-reproduction evidence from a personal ROS 2 and robotics-security research project."
+  - given-names: "Juan Carlos"
+    family-names: "Nevarez"
+    alias: "Gh0stlyKn1ght"
+abstract: "Published, sanitized affected-versus-fixed CVE-reproduction evidence from a personal ROS 2 and robotics-security research project, covering the DDS/RTPS middleware layer beneath ROS 2."
 repository-code: "https://github.com/Gh0stlyKn1ght/ROS2XRESEARCH"
+url: "https://github.com/Gh0stlyKn1ght/ROS2XRESEARCH"
+license:
+  - "CC-BY-4.0"
+  - "Apache-2.0"
+keywords:
+  - ROS 2
+  - robotics security
+  - DDS
+  - RTPS
+  - Fast DDS
+  - vulnerability reproduction
+  - CVE
+version: "0.1.0"
+date-released: "2026-08-02"
