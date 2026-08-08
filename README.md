@@ -11,33 +11,40 @@ networks the author did not own or control.
 
 ## Scope
 
-**ROS2X Research** is organized around the stack a ROS 2 command actually
-travels through, not around any one vendor:
+**ROS2X Research** is organized around a research scope map, not around
+any one vendor. This is not a literal single-file traversal a command
+takes at runtime — SROS2 is security tooling/configuration around DDS
+Security rather than a downstream wire layer, and Gazebo is a separate
+system-impact question, not a lower communication layer:
 
 ```text
 ROS 2 application / robotic capability
         |
-rcl / rclcpp
+   rcl / rclcpp
         |
-rmw (ROS middleware interface)
+       rmw (ROS middleware interface)
         |
-DDS / RTPS  <-- current published cases sit here
-   |         \
-Fast DDS      Cyclone DDS, other rmw implementations (future)
-        |
-SROS2 / DDS Security
-        |
-Gazebo / simulated or physical robot
+     DDS / RTPS  <-- current published cases sit here
+     /       \
+Fast DDS   Cyclone DDS, other rmw implementations (future)
+
+Security plane:
+SROS2 -> DDS Security / governance / permissions
+
+System-impact plane:
+ROS 2 graph -> application -> Gazebo / simulated or physical robot
 ```
 
 Every case published so far reproduces a vulnerability at the **DDS/RTPS
-layer**, using eProsima Fast DDS — the rmw implementation ROS 2 ships by
-default. That is a deliberate starting point (it is the layer closest to
-the wire, the most reachable from off-host, and the layer with the
-clearest, most citable public advisories), not the limit of the project.
-See [Interpretation boundary](#interpretation-boundary) below and each
-case's own "Interpretation Boundary" section for exactly what is and is
-not established by a given case.
+layer**, using eProsima Fast DDS — the default rmw implementation for
+current ROS 2 distributions (e.g. Jazzy; see [ROS 2's RMW implementations
+page](https://docs.ros.org/en/jazzy/Installation/RMW-Implementations.html)).
+That is a deliberate starting point (it is the layer closest to the wire,
+the most reachable from off-host, and the layer with the clearest, most
+citable public advisories), not the limit of the project. See
+[Interpretation boundary](#interpretation-boundary) below and each case's
+own "Interpretation Boundary" section for exactly what is and is not
+established by a given case.
 
 ## Research standard
 

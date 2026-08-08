@@ -23,11 +23,26 @@ the observed outcome are all recorded together under one canonical run ID.
 ## What counts as affected?
 
 A release is "affected" only if it is built from the vendor's own tagged
-source for that release (never a description of the release, and never
-vendored/modified source), and the documented trigger is confirmed
-against that exact build. Where an advisory names a resolving commit
-rather than a tag, the affected build is the last commit before that
-resolving commit on the same line.
+source for that release (never a description of the release, and never a
+vendored copy), and the documented trigger is confirmed against that
+exact build. Where an advisory names a resolving commit rather than a
+tag, the affected build is the last commit before that resolving commit
+on the same line.
+
+**The vulnerable target code path must remain vendor-authentic.** Harness,
+example, configuration, or attacker-side source changes are permitted
+only when they do not alter the vulnerable behavior being claimed, and
+are explicitly documented as unrelated to it. Two published cases do
+this and say so: CVE-2019-15136's attacker build short-circuits only the
+*attacker's own* local partition self-check (never the defender's, and
+never the vendor's `check_remote_datawriter` check actually under test —
+see that case's Scope); CVE-2024-28231 forces UDPv4-only transport and a
+specific memory policy on the harness, with the vulnerable
+`MessageReceiver::proc_Submsg_Data` confirmed unmodified by either change
+(see that case's Scope and its `artifacts/HelloWorld*.cpp.diff`). A
+change to the code path the case is actually claiming a result about is
+never permitted, documented or not — that's what makes a case get
+[rejected or reworked](#what-causes-a-case-to-be-rejected-or-reworked).
 
 ## What counts as fixed?
 
@@ -39,13 +54,23 @@ path, that is not a valid affected-versus-fixed pair.
 
 ## What counts as independently repeated?
 
-A second, separately executed run: fresh containers, no shared process
-state or cached artifacts from the first run, that reaches the same
-affected-versus-fixed outcome. Re-reading the same log twice, or a retry
-that reuses the first run's build output, does not qualify. Every
-published case's `manifest.yaml` records the canonical run plus at least
-one independent repeat under `source_evidence`, even when only the
-canonical run's artifacts are the ones released.
+A second, separately executed run — fresh containers, no shared process
+state or cached artifacts from the first run — that reproduces the
+**claim-bearing outcome** the case actually relies on. Re-reading the
+same log twice, or a retry that reuses the first run's build output,
+does not qualify. This does not require repeating every sub-run in the
+original matrix: a case whose claim rests on the attack condition (the
+crash, the rejection, the resource-exhaustion kill) needs that condition
+independently reproduced, not necessarily its paired controls too, and
+a case whose claim rests on the full affected-versus-fixed contrast
+needs the full matrix repeated. Every published case's `manifest.yaml`
+records the canonical run plus at least one independent repeat under
+`source_evidence`, and states the repeat's actual scope explicitly —
+for example, CVE-2025-62799's independent repeat is recorded as
+"attack sub-runs only," because the crash it reproduces is the outcome
+that case's claim depends on, not the paired clean controls. Even when
+only the canonical run's artifacts are the ones released, the
+independent repeat's scope is never left ambiguous.
 
 ## What constitutes sufficient evidence?
 
