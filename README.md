@@ -9,6 +9,15 @@ All testing here was performed only against disposable, owned lab
 infrastructure — no third-party systems, no production robots, no
 networks the author did not own or control.
 
+## Why this exists
+
+I started this project because reading a CVE description wasn't enough
+for me. I wanted to see the failure myself, understand exactly where it
+occurred in the stack, compare it directly against the vendor's own fix,
+and be explicit about what the evidence actually proved versus what I
+was merely assuming. ROS2X Research is the public, sanitized record of
+that work.
+
 ## Scope
 
 **ROS2X Research** is organized around a research scope map, not around
