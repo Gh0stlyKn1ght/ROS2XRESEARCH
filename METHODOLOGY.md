@@ -25,64 +25,44 @@ the observed outcome are all recorded together under one canonical run ID.
 A release is "affected" only if it is built from the vendor's own tagged
 source for that release (never a description of the release, and never a
 vendored copy), and the documented trigger is confirmed against that
-exact build. Where an advisory names a resolving commit rather than a
-tag, the affected build is the last commit before that resolving commit
-on the same line.
+exact build. A commit preceding a fix needs its own evidence of impact.
 
-**The vulnerable target code path must remain vendor-authentic.** Harness,
-example, configuration, or attacker-side source changes are permitted
-only when they do not alter the vulnerable behavior being claimed, and
-are explicitly documented as unrelated to it. Two published cases do
-this and say so: CVE-2019-15136's attacker build short-circuits only the
-*attacker's own* local partition self-check (never the defender's, and
-never the vendor's `check_remote_datawriter` check actually under test —
-see that case's Scope); CVE-2024-28231 forces UDPv4-only transport and a
-specific memory policy on the harness, with the vulnerable
-`MessageReceiver::proc_Submsg_Data` confirmed unmodified by either change
-(see that case's Scope and its `artifacts/HelloWorld*.cpp.diff`). A
-change to the code path the case is actually claiming a result about is
-never permitted, documented or not — that's what makes a case get
-[rejected or reworked](#what-causes-a-case-to-be-rejected-or-reworked).
+The target code under study must remain vendor-authentic. Document
+changes to examples, configuration and instrumentation, including how
+they constrain the finding. A source diff describes the changes supplied
+for review. It cannot establish the contents of a historical binary.
+See the [case evidence review](EVIDENCE.md).
 
 ## What counts as fixed?
 
-Symmetric to "affected": built from the vendor's own tagged fixed
-release, and the *identical* trigger — same bytes, same construction, no
-adjustment — is retested against it, unchanged, in the same harness. If
-the fixed build required a different trigger to exercise the same code
-path, that is not a valid affected-versus-fixed pair.
+A fixed comparison uses a vendor release identified as patched on the
+relevant release line. The same test condition must be compared across
+versions. Report the observed outcome and any differences in setup.
+Reserve claims of identical bytes for comparisons backed by byte records.
+A successful comparison cannot establish safety across other deployments.
 
 ## What counts as independently repeated?
 
-A second, separately executed run — fresh containers, no shared process
-state or cached artifacts from the first run — that reproduces the
-**claim-bearing outcome** the case actually relies on. Re-reading the
-same log twice, or a retry that reuses the first run's build output,
-does not qualify. This does not require repeating every sub-run in the
-original matrix: a case whose claim rests on the attack condition (the
-crash, the rejection, the resource-exhaustion kill) needs that condition
-independently reproduced, not necessarily its paired controls too, and
-a case whose claim rests on the full affected-versus-fixed contrast
-needs the full matrix repeated. Every published case's `manifest.yaml`
-records the canonical run plus at least one independent repeat under
-`source_evidence`, and states the repeat's actual scope explicitly —
-for example, CVE-2025-62799's independent repeat is recorded as
-"attack sub-runs only," because the crash it reproduces is the outcome
-that case's claim depends on, not the paired clean controls. Even when
-only the canonical run's artifacts are the ones released, the
-independent repeat's scope is never left ambiguous.
+A repeat is a separate execution by the author. Distinguish a fresh
+process from a fresh build and a partial repeat from a full repeat.
+The manifests identify private repeats. Four describe only the attack
+sub-runs. No public repeat bundle establishes build independence or
+replication by a second researcher. See [EVIDENCE.md](EVIDENCE.md).
 
 ## What constitutes sufficient evidence?
 
-At minimum: raw process output (stdout/stderr) for every role in the
-reproduction, exit codes, and environment/image-identity metadata tying
-the run to a specific vendor commit. Where the vulnerability class
-supports it, that's strengthened with a sanitizer report (AddressSanitizer
-heap-buffer-overflow output, for example), a packet capture, or a
-resource-limit outcome (a container killed under a declared memory cap).
-Evidence is preserved raw and unmodified — released artifacts are
-byte-identical copies of the source run's files, never edited to read
-more cleanly.
+The minimum for a complete record is process output and terminal status
+for every role, a run identifier, and metadata linking runtime image
+identity to the resolved vendor commit. A container snapshot taken while
+running cannot establish a child process exit. Record missing fields
+explicitly. Historical gaps remain open even when a log supports a
+narrower observation.
+
+Preserve raw evidence privately and unchanged. Public copies may be
+redacted or abridged. Describe each transformation in the case redaction
+record and hash the released bytes. Readers can check the public files
+against the lists. Comparison with private originals requires access to
+those originals.
 
 ## What gets sanitized?
 
@@ -136,7 +116,7 @@ of the one that was tested.
 
 ## Where this is applied
 
-Every published case in [`cases/`](cases/) follows this standard; see
+For the historical cases, consult [the evidence review](EVIDENCE.md) and
 each case's own `manifest.yaml` (bundle metadata and review record),
 `redaction.md` (sanitization record), and "Interpretation Boundary"
 section (the claim's actual bounds) for that case's specific application

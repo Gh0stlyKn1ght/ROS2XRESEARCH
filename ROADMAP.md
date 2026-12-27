@@ -48,9 +48,8 @@ Phase V    Other middleware, embedded, and perception       not started
 
 **Phase I — DDS/RTPS affected-versus-fixed reproduction.** Reproduce a
 documented vulnerability against the vendor's own affected release inside
-a disposable, owned, non-actuating environment, then retest the identical
-condition against the vendor's fixed release. This is the standard every
-case in [`cases/`](cases/) currently meets.
+a disposable, owned, non-actuating environment, then retest the same
+condition against the vendor's fixed release. See the [evidence review](EVIDENCE.md) for the limits of each comparison.
 
 **Phase II — ROS 2 graph integration.** Take a vulnerability already
 validated in Phase I and reproduce it against a real `rclcpp`/`rclpy`
@@ -87,13 +86,13 @@ phase does not start by adding a new technology for its own sake.
 ## Case maturity model
 
 Every published case is rated against this scale. The rating reflects
-what's actually been independently reproduced and published for that
-case, not what seems likely to be true.
+the author’s reported test scope. The ratings do not certify independent
+third-party replication or completeness of the public records.
 
 | Level | Meaning |
 | --- | --- |
 | L1 | Vendor vulnerability reproduced against the affected release |
-| L2 | Identical trigger retested against the vendor's fixed release |
+| L2 | Same test condition retested against the vendor's fixed release |
 | L3 | Reproduced against a real ROS 2 graph participant, not a bare DDS harness |
 | L4 | A specific ROS 2 application-level consequence observed and evidenced |
 | L5 | Consequence observed in a simulated robotic system (Gazebo) |
