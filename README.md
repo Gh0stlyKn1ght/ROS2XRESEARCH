@@ -57,14 +57,16 @@ established by a given case.
 
 ## Research standard
 
-Every case here has to survive this lifecycle before it's published:
+The steps below describe the publication standard. The
+[public evidence review](EVIDENCE.md) records which steps readers can
+verify in the six historical bundles and where records are incomplete.
 
 1. Start from a publicly disclosed vulnerability (a CVE or vendor
    security advisory).
 2. Resolve the vendor's own affected and fixed release tags.
 3. Reproduce the documented behavior against the affected release, built
    from the vendor's own tagged source.
-4. Repeat the identical trigger, unchanged, against the fixed release.
+4. Repeat the same test condition, against the fixed release.
 5. Independently repeat the result — a second, separately executed run,
    not a re-read of the same log.
 6. Preserve raw evidence (logs, exit codes, packet captures, sanitizer
@@ -94,12 +96,10 @@ interpretation boundaries are drawn — are in
 | [CVE-2025-62799](cases/CVE-2025-62799/README.md) | RTPS `DATA_FRAG` reassembly | ✅ | ✅ | ASan, pcap | Not tested | Not tested |
 | [CVE-2026-45097](cases/CVE-2026-45097/README.md) | DynamicType CDR deserialization | ✅ | ✅ | memory cap, exit codes | Not tested | Not tested |
 
-"Affected"/"Fixed" means the documented behavior was independently
-reproduced against the vendor's own affected release and the identical
-trigger retested, unchanged, against the vendor's own fixed release —
-see [`METHODOLOGY.md`](METHODOLOGY.md) for the exact bar. "Not tested" is
-not "safe" or "unaffected" — it means that layer has not yet been
-exercised by this project and no claim is made about it either way.
+The checkmarks summarize the author’s affected and fixed comparisons.
+See [the public evidence review](EVIDENCE.md) for missing records and
+the distinction between reported repeats and third-party replication.
+An untested layer has no safety assessment here.
 
 More cases will be added here as they clear the same review process
 these did.

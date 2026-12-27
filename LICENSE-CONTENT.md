@@ -5,8 +5,8 @@ Gh0stlyKn1ght, under the NEONSHELL Security Research Group research and
 publishing brand.
 
 Write-ups, evidence records, and original sanitized artifacts under
-`cases/` — everything except source code, which is Apache-2.0 (see
-[LICENSE](LICENSE)) — are licensed under the **Creative Commons
+`cases/` — excluding the Apache-2.0 tooling and binary template listed
+in [LICENSING.md](LICENSING.md) — are licensed under the **Creative Commons
 Attribution 4.0 International License (CC BY 4.0)**. See
 [LICENSING.md](LICENSING.md) for the path-by-path boundary.
 
@@ -28,6 +28,6 @@ When citing or reusing this research, attribute it as:
 ## What this license does not cover
 
 See [LICENSING.md](LICENSING.md) for the full breakdown. In short: this
-license does not apply to source code (Apache-2.0, see
+license does not apply to the listed tooling or binary template (Apache-2.0, see
 [LICENSE](LICENSE)) or third-party/vendor material (governed by its own
-original license — see each case's `harness/NOTICE`).
+original license — see each case's `harness/NOTICE` or `artifacts/NOTICE`).
