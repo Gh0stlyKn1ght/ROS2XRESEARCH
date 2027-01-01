@@ -13,6 +13,25 @@ behavior, robot impact or the effectiveness of a deployment mitigation.
 | [2025-62799](cases/CVE-2025-62799/) | The affected subscriber log ends in an AddressSanitizer abort. The fixed log records continued reception. | All four container snapshots show a running container. They cannot establish application exit status. |
 | [2026-45097](cases/CVE-2026-45097/) | Under the stated memory limit the affected run exited 137 and the fixed run exited zero with ten items. | Memory exhaustion is plausible. No OOM event is included. No networking was involved. |
 
+## Terminal status and image records
+
+The table counts files in each public artifact directory. Exit values
+appear in affected / fixed order. A dash means no terminal record was
+published. It says nothing about how the process ended.
+
+| Artifacts | Terminal status files and values | Image records |
+| --- | --- | --- |
+| [2019-15136](cases/CVE-2019-15136/artifacts/) | — | 4 inspection files |
+| [2023-39948](cases/CVE-2023-39948/artifacts/) | 4 files. Publisher 0 / 0, subscriber 139 / 0 | 2 inspection files |
+| [2023-50257](cases/CVE-2023-50257/artifacts/) | — | 2 inspection files |
+| [2024-28231](cases/CVE-2024-28231/artifacts/) | — | 2 inspection files |
+| [2025-62799](cases/CVE-2025-62799/artifacts/) | — | 2 inspection files |
+| [2026-45097](cases/CVE-2026-45097/artifacts/) | 2 files. Standalone process 137 / 0 | 2 image ID files |
+
+The four 2025 subscriber snapshots each report `status=running exitcode=0`.
+Those zeroes cannot establish how the subscriber exited.
+The six terminal records above come from `.exit` files.
+
 ## Evidence gaps
 
 Only the encapsulation and standalone cases publish explicit terminal
@@ -29,8 +48,11 @@ covering only the attack conditions. Repeat records remain private.
 ## Checking a checkout
 
 Run `python3 verify_cases.py` from the repository root to check the
-inventory and SHA-256 values of the case files. The lists exclude
-themselves. A match establishes consistency with the checked-out lists.
+published case roster and SHA-256 values of the case files. When adding
+a case, update the `published` set in the verifier and both tables here.
+The verifier checks file membership and bytes. Reviewers still need to
+compare the tables with the underlying records. Each checksum list
+excludes itself. A match establishes consistency with the checked-out lists.
 It cannot authenticate the publisher or compare redacted files with
 their private originals. See each case's redaction record for exclusions
 and transformations.
