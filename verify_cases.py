@@ -6,9 +6,21 @@ root = Path(__file__).resolve().parent
 cases = root / "cases"
 errors = []
 count = 0
+# A missing directory takes its own hash list with it.
+published = {
+    "CVE-2019-15136",
+    "CVE-2023-39948",
+    "CVE-2023-50257",
+    "CVE-2024-28231",
+    "CVE-2025-62799",
+    "CVE-2026-45097",
+}
+if cases.is_symlink() or not cases.is_dir():
+    raise SystemExit("Invalid or missing cases directory")
 bundles = sorted(cases.glob("CVE-*"))
-if not bundles:
-    raise SystemExit("No case bundles found")
+present = {case.name for case in bundles}
+errors.extend(f"Missing published case: {name}" for name in sorted(published - present))
+errors.extend(f"Unregistered case: {name}" for name in sorted(present - published))
 for case in bundles:
     listing = case / "hashes.sha256"
     if case.is_symlink() or listing.is_symlink() or not listing.is_file():
